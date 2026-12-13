@@ -41,12 +41,27 @@ namespace FyraIRad
 
         private void MakeMove(int column)
         {
+            
+
             if (Game.MakeMove(column))
             {
                 if (Game.CheckForWin())
                 {
                     Game.CurrentPlayer.Score++;
-                    MessageBox.Show($"{Game.CurrentPlayer.Name} wins!");
+                    MessageBox.Show($"{Game.CurrentPlayer.Name} vann!");
+                    Game.NewRound();
+                    Game.SwitchPlayer();
+                    if (Game.CurrentPlayer.AutoPlay)
+                    {
+                        var suggestedMove = Game.CurrentPlayer.SuggestMove(Game.Board);
+                        MakeMove(suggestedMove);
+                    }
+                }
+                else if (Game.CheckForDraw())
+                {
+                    Game.Player1.Score++;
+                    Game.Player2.Score++;
+                    MessageBox.Show("Oavgjort! Båda får poäng");
                     Game.NewRound();
                     Game.SwitchPlayer();
                     if (Game.CurrentPlayer.AutoPlay)
@@ -73,6 +88,20 @@ namespace FyraIRad
             {
                 int bestMove = player.SuggestMove(Game.Board);
                 MakeMove(bestMove);
+            }
+        }
+
+        private void AutoPlayCheckBox_Checked(object sender, RoutedEventArgs e)
+        {
+            if (sender is CheckBox checkBox && checkBox.DataContext is Player player )
+            {
+                if( player == Game.Player1) Game.Player2.AutoPlay = false;
+                else Game.Player1.AutoPlay = false;
+                if (player.IsCurrent)
+                {
+                    int bestMove = player.SuggestMove(Game.Board);
+                    MakeMove(bestMove);
+                }
             }
         }
     }

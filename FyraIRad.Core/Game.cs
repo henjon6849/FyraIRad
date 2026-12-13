@@ -31,8 +31,8 @@ namespace FyraIRad.Core
 
         public Game()
         {
-            Player1 = new Player("Player 1", "Green");
-            Player2 = new Player("Player 2", "Red");
+            Player1 = new Player("Spelare 1", "Green");
+            Player2 = new Player("Spelare 2", "Red");
             Board = new GameBoard();
             _currentPlayer = Player1;
             Player1.IsCurrent = true;
@@ -90,7 +90,7 @@ namespace FyraIRad.Core
 
         private bool CheckLine(int startRow, int startCol, int rowIncrement, int colIncrement)
         {
-            Player firstPlayer = Board.GetPosition(startRow, startCol).OccupiedBy;
+            Player? firstPlayer = Board.GetPosition(startRow, startCol).OccupiedBy;
             if (firstPlayer == null)
                 return false;
             for (int i = 1; i < 4; i++)
@@ -115,6 +115,21 @@ namespace FyraIRad.Core
         public void NewRound()
         {
             Board = new GameBoard();
+        }
+
+        public bool CheckForDraw()
+        {
+            for (int row = 0; row < Board.Rows; row++)
+            {
+                for (int col = 0; col < Board.Columns; col++)
+                {
+                    if (Board.GetPosition(row, col).OccupiedBy == null)
+                    {
+                        return false;
+                    }
+                }
+            }
+            return true;
         }
     }
 }

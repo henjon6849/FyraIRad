@@ -13,14 +13,14 @@
             <Border Name="PlayerBorder" BorderThickness="2" Background="Transparent" MouseDown="PlayerBorder_MouseDown" >
             <DockPanel  Margin="10"  >
                     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
-                        <CheckBox IsChecked="{Binding AutoPlay}" Content="Auto" />
+                        <CheckBox Name="AutoPlayCheckBox" IsChecked="{Binding AutoPlay}" Content="Auto" Checked="AutoPlayCheckBox_Checked" />
                     </StackPanel>
                     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
-                    <Label>Score: </Label>
+                    <Label>Poäng: </Label>
                     <TextBlock Text="{Binding Score}" VerticalAlignment="Center" />
                 </StackPanel>
                 <Ellipse DockPanel.Dock="Left" Width="45" Height="45" Fill="{Binding Color}" Margin="10" />
-                <TextBox Text="{Binding Name}" VerticalAlignment="Center" />
+                <TextBox Text="{Binding Name}" VerticalAlignment="Center" Padding="10" />
             </DockPanel>
             </Border>
             <DataTemplate.Triggers>
