@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FyraIRad.Core/FyraIRad.Core.csproj" />
+  <Project Path="FyraIRad/FyraIRad.csproj" />
+</Solution>
